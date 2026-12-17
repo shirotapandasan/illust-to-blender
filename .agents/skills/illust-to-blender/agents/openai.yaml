@@ -1,0 +1,4 @@
+interface:
+  display_name: "原画からアニメ調3Dへ"
+  short_description: "原画の特徴を守りながらBlenderで造形し、角度を変えて比較します"
+  default_prompt: "$illust-to-blender を使って原画からアニメ調の3Dを作りたいです。最初に料金と進め方を説明してから正面と斜めの比較を見せてください。"
