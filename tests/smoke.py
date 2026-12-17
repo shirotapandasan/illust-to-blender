@@ -31,6 +31,49 @@ def report(folder):
     return json.loads((folder / "report.json").read_text(encoding="utf8"))
 
 
+def exercise_sample(root):
+    """Build both colorways and check that the underlying model was preserved."""
+    orange, blue = root / "見本 オレンジ", root / "見本 水色"
+    run(ROOT / "sample.py", "--out", orange)
+    initial = saved(orange / "futaba.blend")
+    run(ROOT / "sample.py", "--out", orange, failure="FileExistsError")
+    run(ROOT / "sample.py", "--out", root / "bad", "--scarf", "?", failure="ValueError")
+    assert not (root / "bad").exists() and saved(orange / "futaba.blend") == initial
+    run(ROOT / "sample.py", "--out", blue, "--scarf", "#46B8DA")
+
+    def inspect(path):
+        views = ["front.png", "angle45.png", "side.png", "back.png"]
+        page = (path / "index.html").read_text(encoding="utf8")
+        assert (path / "続き.md").is_file()
+        for file in views:
+            assert f'src="{file}"' in page and (path / file).stat().st_size > 10000
+        assert len({saved(path / file) for file in views}) == len(views)
+        bpy.ops.wm.open_mainfile(filepath=str(path / "futaba.blend"), load_ui=False, use_scripts=False)
+        scene = bpy.context.scene
+        assert scene.camera.data.type == "ORTHO"
+        assert not bpy.data.libraries
+        assert not [im for im in bpy.data.images if im.source == "FILE" and im.filepath]
+        meshes = [o for o in scene.objects if o.type == "MESH"]
+        assert len(meshes) >= 18
+        # Compare geometry and transformations, not filenames or preview thumbnails.
+        signature = hashlib.sha256()
+        for item in sorted(meshes, key=lambda x: x.name):
+            signature.update(item.name.encode())
+            signature.update(repr([list(row) for row in item.matrix_world]).encode())
+            signature.update(repr([tuple(v.co) for v in item.data.vertices]).encode())
+        colors = {m.name: tuple(m.diffuse_color) for m in bpy.data.materials}
+        return signature.hexdigest(), colors
+
+    shape_a, materials_a = inspect(orange)
+    shape_b, materials_b = inspect(blue)
+    assert shape_a == shape_b
+    assert materials_a.keys() == materials_b.keys()
+    assert [n for n in materials_a if materials_a[n] != materials_b[n]] == ["マフラー"]
+    assert saved(orange / "front.png") != saved(blue / "front.png")
+    assert saved(orange / "futaba.blend") == initial
+    print("Sample passed: four views, reload, one material changed, inputs preserved.")
+
+
 def main():
     assert bpy.app.background
     root = Path(sys.argv[sys.argv.index("--") + 1]).resolve()
@@ -103,6 +146,7 @@ def main():
         "--step", 3, "--out", root / "end")
     assert report(root / "end")["samples"] == 3
     assert saved(model) == before
+    exercise_sample(root)
     print("PASS", bpy.app.version_string, by_angle, root)
 
 

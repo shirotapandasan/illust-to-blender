@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>自分の絵を3Dにする｜シロタの依頼文集</title>
+<style>
+:root{--paper:#fffefa;--bg:#f3f1e9;--ink:#143e38;--body:#243d39;--teal:#14544b;--line:#b7cdc4;--red:#a03f25}
+*{box-sizing:border-box}
+html{color:var(--body);background:var(--bg);font:16px/1.8 "Noto Sans JP","Yu Gothic",sans-serif;overflow-wrap:anywhere}
+body{max-width:900px;margin:0 auto;padding:24px clamp(15px,5vw,60px) 48px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ink);padding:0 0 16px;gap:12px;font-weight:700;color:var(--teal)}
+header small{color:#5a7068;font-weight:500}
+a{color:var(--teal);text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:"Noto Serif JP","Yu Mincho",serif;color:var(--ink);font-weight:800;line-height:1.38;text-wrap:balance}
+h1{font-size:clamp(30px,5.4vw,48px);margin-top:28px}h2{font-size:clamp(22px,4vw,29px);margin:0 0 12px}
+h3{font-size:17px;color:var(--ink);margin:0 0 9px}
+.intro{margin:14px 0 20px;font-size:16px}.intro strong{color:var(--red)}
+.notice{padding:16px 20px;border-radius:6px;background:#e6eee6;border-left:4px solid var(--teal);font-size:15px;margin-top:16px}
+nav{display:flex;gap:6px;margin-top:24px;padding:6px;border:1px solid #c5d4c9;background:#fffefa;border-radius:14px}
+button{font:inherit;font-weight:700;line-height:1.5;cursor:pointer;border:0;color:var(--ink);background:none}
+nav button{flex:1;border-radius:10px;padding:12px 5px;font-size:clamp(13px,2.7vw,17px)}
+nav button[aria-pressed=true],.copy{color:white;background:var(--teal)}
+button:hover{background:#e5f0e6}.copy:hover{background:#0b3d37}
+:focus-visible{outline:3px solid #c16c1b;outline-offset:4px}
+main{margin:18px 0 32px}
+article{background:var(--paper);padding:clamp(17px,4vw,30px);border:1px solid #e2e3d8;border-radius:16px;margin-top:14px}
+article small{display:block;line-height:1.7}
+pre{white-space:pre-wrap;text-wrap:balance;word-break:normal;overflow-wrap:anywhere;margin:12px 0 10px;font:500 16px/1.8 "Noto Sans JP","Yu Gothic",sans-serif;color:var(--ink);background:#f2f5f0;border-radius:10px;padding:14px 16px}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 3px}
+.copy{font-size:15px;border-radius:7px;padding:10px 18px}
+.status{font-size:14px;color:var(--teal)}
+details{margin-top:12px}summary{cursor:pointer;color:var(--teal);font-weight:700}
+.step{font:600 14px/1.1 Georgia,serif;color:var(--red);letter-spacing:.14em;display:block;margin:0 0 12px}
+footer{font-size:14px;line-height:1.8;border-top:1px solid var(--line);padding-top:16px}
+li{margin-bottom:6px}
+@media(max-width:460px){header{font-size:14px}header small{font-size:11px}nav{display:grid;grid-template-columns:1fr 1fr;gap:4px}nav button{padding:10px 2px;white-space:nowrap;font-size:14px}.notice{font-size:14px;padding:14px 15px}pre{font-size:15px;padding:12px}.bar{gap:6px}}
+</style>
+</head>
+<body>
+<header><span>illust-to-blender</span><small>シロタ　／　1.1.0</small></header>
+<h1>自分の絵を3Dにする</h1>
+<div class="notice"><strong>長い制作にはProとPersistent（∞）を推奨。Plusでも進められます。</strong><br>
+ChatGPT有料枠と無料のBlenderで基本の3D制作は追加0円。Plusは5時間枠と週枠、共有枠のPro 100・200・500は週枠のみです。Plusなら∞をオフにし、「中」か「高」で小分けにできます。</div>
+<p class="intro">PCに<a href="https://www.blender.org/download/">Blender</a>を入れ、デスクトップのCodexで新しい作業フォルダーを開きます。<strong>GPT-6.3 Astra</strong>を選び、目的に合う文をコピーして送ってください。</p>
+<nav aria-label="目的を選ぶ">
+<button type="button" data-to="sample" aria-pressed="true" aria-controls="sample">見本で試す</button>
+<button type="button" data-to="own" aria-pressed="false" aria-controls="own">自分の絵で作る</button>
+<button type="button" data-to="sheet" aria-pressed="false" aria-controls="sheet">シートを作る</button>
+<button type="button" data-to="next" aria-pressed="false" aria-controls="next">直す・続ける</button>
+</nav>
+<main>
+<section id="sample">
+<article><span class="step">01　/　CODEX</span><h2>ふたばペンギンを作る</h2>
+<p>絵はまだなくて大丈夫。見本のコードを使うので、画像生成もいりません。</p>
+<pre>GitHubの shirotapandasan/illust-to-blender をここに導入して、見本のふたばペンギンを作って。</pre>
+<details><summary>ZIPを展開した人、取得できない人へ</summary>
+<p><a href="https://github.com/shirotapandasan/illust-to-blender/archive/refs/heads/main.zip">ZIPを入手</a>して展開し、AGENTS.md と sample.py のあるフォルダーをCodexで開きます。</p>
+<pre>AGENTS.mdを読んで、見本のふたばペンギンを作って。</pre>
+</details></article>
+<article><span class="step">02　/　BLENDER</span><h2>四つの向きを見比べる</h2>
+<p>できたら <b>work/futaba/index.html</b> を開きます。真横から見るとくちばしの厚みが分かります。編集用は <b>futaba.blend</b>。Blenderで開いてF12を押すと線と影が付いた絵が出ます。</p>
+<pre>元の版を残して、マフラーだけ水色に変えて。正面と斜め45度を前後で見せて。</pre>
+<small>この見本は立体の形と色の確認用です。骨や動きは含みません。</small></article>
+</section>
+<section id="own" hidden>
+<article><span class="step">01　/　CODEX</span><h2>自分の原画を1枚添える</h2>
+<p>自分で使える絵を選び、Codexに画像と下の文を一緒に渡します。正面に近い全身があると始めやすくなります。</p>
+<pre>GitHubの shirotapandasan/illust-to-blender をここに導入して、添付の原画からBlenderで3Dモデルを作って。まず正面と斜め45度を見せて。</pre>
+<h3>すでに導入しているとき</h3><pre>添付の原画で変えない特徴を3つ決めて。Blenderで立体を作り、正面と斜め45度を並べて。見えない部分は仮案として教えて。</pre>
+</article>
+<article><span class="step">02　/　CHECK</span><h2>うちの子らしさを伝える</h2>
+<p>右耳だけが折れている。服を脱いでも胸の模様は残る。口は描かない。こんなふうに、変えてほしくないところを三つほど。見えない背中を決めたいときは「シートを作る」も使えます。</p></article>
+</section>
+<section id="sheet" hidden>
+<article><span class="step">01　/　CHATGPT</span><h2>向きの違う絵をそろえる</h2>
+<p>シートは任意です。元絵を画像が作れるChatGPTに添えてください。画像生成が使えない場合は手描きの横顔や背中の説明文でも進められます。</p>
+<pre>この絵を基準に、3D制作に使うキャラクターシートを1枚の画像にしてください。正面・斜め45度・真横・背面の全身を左から順に並べます。頭の大きさ、足の高さ、配色、小物の左右をそろえてください。見えない部分は仮案として、画像とは別に教えてください。</pre>
+<details><summary>詳しい指定も入れる</summary><pre id="detailText">添付の原画を基準に、Blenderでの立体制作に渡すキャラクターシートを
+横長の画像1枚にしてください。いちばん大事なのは本人らしさです。
+
+左から正面、左向きの斜め45度、同じ側の真横、背面。
+頭頂から足先までを同じ縮尺で大きく並べてください。
+遠近感は弱く、カメラは水平。足裏、肩、目、頭頂の高さをそろえます。
+立ち姿は自然な直立にして、腕は体の輪郭や小物を隠さない範囲で少し離します。
+目の形と間隔、頭身、毛先、髪の分け目、模様、線がない場所を保ちます。
+左右はキャラ本人の左右です。左右非対称の耳、かばん、結び目を反転しないでください。
+背中のひもや髪がどこを通るか分かるようにしてください。
+背景は無地。文字、装飾枠、長い影はなし。新しい衣装や飾りは足さないでください。
+
+元絵だけで判断できない所は控えめな仮案にします。
+画像の外の文章で、推定した点と先に確認したい点を短く教えてください。</pre></details>
+</article>
+<article><span class="step">02　/　CODEX</span><h2>元絵とシートを両方渡す</h2>
+<p>肩ひもの左右、頭頂と足の高さ、背面に余分な模様がないかを先に確認します。推定した場所は、自分の好みに合うよう直してから使います。</p>
+<pre>原画は顔と色の基準、確認したシートは横顔・厚み・背面の基準です。絵同士で食い違う所は教えてください。Blenderで回して見られる立体を作り、正面・斜め45度・真横・背面を同じ縮尺で並べてください。編集できる .blend と比較画像を保存してください。</pre>
+</article>
+</section>
+<section id="next" hidden>
+<article><span class="step">01　/　COMPARE</span><h2>違いを一つずつ直す</h2>
+<pre>顔の幅と目の位置を固定して、頬の奥行きだけを変えた案を作って。元の案と同じ大きさで正面と左右の斜め45度を並べて。</pre>
+<p>数値が同じでも気になるところがあれば、そこを指定してもう一度比べます。</p></article>
+<article><span class="step">02　/　RESUME</span><h2>別の日に続ける</h2>
+<h3>終わる前に</h3><pre>今日のモデル、比較画像と次に直す1点を work/続き.md に保存して。</pre>
+<h3>次の回は同じフォルダーで</h3><pre>work/続き.md と直近の比較を開いて、前回の続きから進めて。</pre>
+</article>
+</section>
+</main>
+<footer>このページは文を手元でコピーするだけです。画像やモデルを送信しません。<br>利用条件は2026年12月17日確認。5時間は連続使用の保証ではありません。機能別の制限はあり得ます。<br>
+<a href="https://github.com/shirotapandasan/illust-to-blender">配布元</a>　／　<a href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits">利用枠</a>　／　<a href="https://learn.chatgpt.com/docs/long-running-work">Persistentの設定</a></footer>
+<script>
+const tabs = [...document.querySelectorAll("nav button")]
+function activate(which) {
+  if (!tabs.some(b => b.dataset.to === which)) which = "sample"
+  for (const b of tabs) {
+    const visible = b.dataset.to === which
+    b.setAttribute("aria-pressed", String(visible))
+    document.getElementById(b.dataset.to).hidden = !visible
+  }
+}
+for (const b of tabs) b.onclick = () => activate(b.dataset.to)
+activate(location.hash.slice(1))
+for (const block of document.querySelectorAll("pre")) {
+  const row = document.createElement("div")
+  row.className = "bar"
+  const btn = document.createElement("button")
+  btn.type = "button"
+  btn.className = "copy"
+  btn.textContent = "この文をコピー"
+  const msg = document.createElement("span")
+  msg.className = "status"
+  msg.setAttribute("role", "status")
+  row.append(btn, msg)
+  block.after(row)
+  btn.onclick = async () => {
+    document.querySelectorAll(".status").forEach(e => e.textContent = "")
+    try {
+      await navigator.clipboard.writeText(block.textContent)
+      msg.textContent = "コピーしました"
+    } catch {
+      const range = document.createRange()
+      range.selectNodeContents(block)
+      const s = getSelection()
+      s.removeAllRanges()
+      s.addRange(range)
+      let copied = false
+      try { copied = document.execCommand("copy") } catch {}
+      msg.textContent = copied ? "コピーしました" : "選択した文をコピーしてください"
+    }
+  }
+}
+</script>
+</body>
+</html>
